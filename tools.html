@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>即时工具 · 校园心理自助站</title>
+    <link rel="stylesheet" href="./assets/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./index.html">
+          <div class="logo" data-logo aria-hidden="true"></div>
+          <div class="brand-title">
+            <strong><span data-site-name>校园心理自助站</span><span data-school-name></span></strong>
+            <span data-tagline>自我觉察 · 情绪调节 · 及时求助</span>
+          </div>
+        </a>
+        <nav class="nav" aria-label="主导航">
+          <a data-nav href="./index.html">首页</a>
+          <a data-nav href="./assess.html">自我测评</a>
+          <a data-nav href="./tools.html">即时工具</a>
+          <a data-nav href="./resources.html">求助资源</a>
+          <a data-nav href="./about.html">关于与隐私</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <div class="card-inner">
+          <div class="badge"><span class="dot" aria-hidden="true"></span><span>短时有效 · 现在就能做</span></div>
+          <h1 class="h1" style="margin-top:10px">即时工具箱</h1>
+          <p class="lead">
+            当你紧张、焦虑、烦躁、脑子停不下来时，先做一个短练习让身体降速，再决定下一步怎么处理问题。
+          </p>
+          <div class="notice"><strong>重要提示：</strong><span data-emergency-notice></span></div>
+          <div class="actions">
+            <a class="btn btn-outline" href="#breath">呼吸节律</a>
+            <a class="btn btn-outline" href="#grounding">五感落地法</a>
+            <a class="btn btn-outline" href="#exam">考前稳心</a>
+            <a class="btn btn-outline" href="#abc">ABC 情绪记录</a>
+            <a class="btn btn-outline" href="./resources.html">需要帮助？</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="breath" style="margin-top:16px">
+        <div class="card-inner">
+          <h2 style="margin:0 0 10px;font-size:16px">1 分钟呼吸节律（4-4-6）</h2>
+          <p class="lead" style="margin-bottom:10px">
+            适合上台前、考试前、情绪上来时。目标不是“马上不焦虑”，而是让身体先稳下来一点点。
+          </p>
+          <div class="split">
+            <div class="card" style="box-shadow:none;background:rgba(31,34,48,.03)">
+              <div class="card-inner" style="display:flex;flex-direction:column;gap:12px;align-items:center">
+                <div
+                  id="breathOrb"
+                  style="width:180px;height:180px;border-radius:999px;border:1px solid rgba(31,34,48,.14);transition:transform 900ms ease"
+                  aria-hidden="true"
+                ></div>
+                <div class="actions" style="margin-top:0">
+                  <span class="pill" id="breathPhase">—</span>
+                  <span class="pill" id="breathLeft">—</span>
+                </div>
+                <div class="actions" style="margin-top:0">
+                  <button class="btn btn-primary" id="breathStart" type="button">开始</button>
+                  <button class="btn btn-outline" id="breathPause" type="button">暂停</button>
+                  <button class="btn btn-outline" id="breathReset" type="button">重置</button>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="list">
+                <div class="item"><strong>怎么做</strong><div>跟着节奏：吸气 4 秒 → 停留 4 秒 → 呼气 6 秒。</div></div>
+                <div class="item"><strong>如果做不到</strong><div>把标准改成“能做到一点点”。呼气时间略长即可。</div></div>
+                <div class="item"><strong>做完以后</strong><div>选择一个最小行动：喝水、走到室外、给朋友发一句消息、开始写 5 行。</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="grounding" style="margin-top:16px">
+        <div class="card-inner">
+          <h2 style="margin:0 0 10px;font-size:16px">5 分钟五感落地法（5-4-3-2-1）</h2>
+          <p class="lead" style="margin-bottom:10px">
+            当思绪飞快、心跳加速或“感觉要崩”时，把注意力拉回到当下，给大脑一个缓冲。
+          </p>
+          <div class="split">
+            <div class="list">
+              <div class="item">
+                <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+                  <strong id="groundTitle">—</strong>
+                  <span class="pill" id="groundIdx">—</span>
+                </div>
+                <div style="color:var(--muted)" id="groundHint">—</div>
+                <div class="actions">
+                  <button class="btn btn-outline" id="groundPrev" type="button">上一步</button>
+                  <button class="btn btn-outline" id="groundNext" type="button">下一步</button>
+                  <button class="btn btn-outline" id="groundTimer" type="button">开始 60 秒计时</button>
+                  <span class="pill" id="groundLeft"></span>
+                </div>
+              </div>
+              <div class="item">
+                <strong>记录一句感受（可选）</strong>
+                <textarea id="groundNote" placeholder="例如：我看到窗外的树，摸到桌面是凉的，心跳慢了一点。"></textarea>
+                <div class="actions" style="margin-top:0">
+                  <button class="btn btn-outline" id="groundSave" type="button">保存到本机</button>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="notice">
+                <strong>提示：</strong>焦虑不是你的错。你在做的是把生理系统从“应激模式”拉回到“可思考模式”。做完后再决定要不要处理问题。
+              </div>
+              <div class="section">
+                <div class="list">
+                  <div class="item"><strong>做完以后可以问自己</strong><div>现在最重要的一件事是什么？我能做的最小一步是什么？</div></div>
+                  <div class="item"><strong>如果仍然很痛苦</strong><div>去“求助资源”页，找一个人或一个机构接住你。</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="exam" style="margin-top:16px">
+        <div class="card-inner">
+          <h2 style="margin:0 0 10px;font-size:16px">考前焦虑稳心小贴士（5 个方法）</h2>
+          <p class="lead" style="margin-bottom:10px">
+            适度焦虑能帮助进入状态。更消耗人的往往是“我这么焦虑是不是完了”的恐惧。先把焦虑当作提醒，再把注意力拉回到当下。
+          </p>
+          <div class="grid">
+            <div class="tile">
+              <strong>把“倒计时”换成“正向计时”</strong>
+              <p>把“还剩几天”改成“我已经坚持了多少天”，给自己一点成就感。</p>
+            </div>
+            <div class="tile">
+              <strong>设定最小完成目标</strong>
+              <p>今天只做 3 道题/背 10 个单词。小目标带来掌控感，是焦虑的解药。</p>
+            </div>
+            <div class="tile">
+              <strong>每天留 15 分钟“焦虑时间”</strong>
+              <p>允许担心、写下来。时间到就结束：今天的焦虑到此为止。</p>
+            </div>
+            <div class="tile">
+              <strong>关闭比较窗口</strong>
+              <p>别人的进度与你无关。必要时退出备考群/减少刷屏。</p>
+            </div>
+            <div class="tile">
+              <strong>给身体一个出口</strong>
+              <p>快走 10 分钟、喝温水、按摩太阳穴，或尝试 4-7-8 呼吸：吸 4 秒→停 7 秒→呼 8 秒。</p>
+            </div>
+            <div class="tile">
+              <strong>一句自我提示</strong>
+              <p>“我不是要消灭焦虑，我是在学会带着它做事情。”</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="abc" style="margin-top:16px">
+        <div class="card-inner">
+          <h2 style="margin:0 0 10px;font-size:16px">ABC 情绪记录（CBT 练习）</h2>
+          <p class="lead" style="margin-bottom:10px">
+            核心思路：事件（A）并不直接决定情绪，往往是当下的想法/解释（B）影响了情绪与行为（C）。把它写出来，就更容易调整。
+          </p>
+
+          <div class="split">
+            <div>
+              <div class="card" style="box-shadow:none;background:rgba(31,34,48,.03)">
+                <div class="card-inner">
+                  <div class="form" id="journalForm">
+                    <div class="field">
+                      <div class="label">标题（可选）</div>
+                      <input id="jTitle" type="text" placeholder="例如：答辩前的紧张" />
+                    </div>
+                    <div class="field">
+                      <div class="label">A 事件：发生了什么（尽量具体）</div>
+                      <textarea id="jA" placeholder="例如：老师说要现场提问，我手心出汗。"></textarea>
+                    </div>
+                    <div class="field">
+                      <div class="label">B 想法：我脑子里冒出的解释/预测/评价</div>
+                      <textarea id="jB" placeholder="例如：我肯定会答不上来，会被笑话。"></textarea>
+                    </div>
+                    <div class="field">
+                      <div class="label">C 情绪/身体/行为：我有什么感受与反应</div>
+                      <textarea id="jC" placeholder="例如：紧张 8/10，心跳快，想逃离。"></textarea>
+                    </div>
+                    <div class="field">
+                      <div class="label">D 反证/更平衡的想法：如果是朋友遇到这事，我会怎么说</div>
+                      <textarea id="jD" placeholder="例如：不需要完美。准备了就已经很棒，答不上来也能承认再补充。"></textarea>
+                    </div>
+                    <div class="field">
+                      <div class="label">E 新感受/下一步：情绪变化与最小行动</div>
+                      <textarea id="jE" placeholder="例如：紧张降到 5/10。下一步：写 3 个可能问题与答法。"></textarea>
+                    </div>
+                    <div class="actions">
+                      <button class="btn btn-primary" id="jSave" type="button">保存记录</button>
+                      <button class="btn btn-outline" id="jClear" type="button">清空表单</button>
+                      <button class="btn btn-outline" id="jExport" type="button">导出 JSON</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="section">
+                <div class="notice">
+                  <strong>隐私：</strong><span data-privacy-note></span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h2 style="margin:0 0 10px;font-size:16px">我的记录</h2>
+              <div class="list" id="journalList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div>© <span data-year></span> <span data-site-name>校园心理自助站</span> · 演示站点</div>
+      </footer>
+    </main>
+
+    <script src="./assets/base.js"></script>
+    <script src="./assets/tools.js"></script>
+  </body>
+</html>

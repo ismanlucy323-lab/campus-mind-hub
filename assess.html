@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>自我测评 · 校园心理自助站</title>
+    <link rel="stylesheet" href="./assets/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./index.html">
+          <div class="logo" data-logo aria-hidden="true"></div>
+          <div class="brand-title">
+            <strong><span data-site-name>校园心理自助站</span><span data-school-name></span></strong>
+            <span data-tagline>自我觉察 · 情绪调节 · 及时求助</span>
+          </div>
+        </a>
+        <nav class="nav" aria-label="主导航">
+          <a data-nav href="./index.html">首页</a>
+          <a data-nav href="./assess.html">自我测评</a>
+          <a data-nav href="./tools.html">即时工具</a>
+          <a data-nav href="./resources.html">求助资源</a>
+          <a data-nav href="./about.html">关于与隐私</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <div class="card-inner">
+          <div class="badge"><span class="dot" aria-hidden="true"></span><span>非诊断性筛查 · 最近一周主观体验</span></div>
+          <h1 class="h1" style="margin-top:10px">3 分钟自我测评</h1>
+          <p class="lead">
+            目的：帮助你快速定位最近的压力、睡眠与情绪能量状态，并给出可执行的下一步建议。结果只用于自我觉察，不等同于诊断。
+          </p>
+          <div class="actions">
+            <button class="btn btn-outline" id="btnDemo" type="button">一键填充演示</button>
+            <button class="btn btn-danger" id="btnReset" type="button">清除记录</button>
+            <span class="pill" id="lastResultLine">暂无上次记录</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:16px">
+        <div class="card-inner">
+          <div id="questionsRoot"></div>
+          <div class="actions">
+            <button class="btn btn-primary" id="btnCompute" type="button">生成结果与建议</button>
+            <a class="btn btn-outline" href="./tools.html">去做即时练习</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="resultCard" style="margin-top:16px">
+        <div class="card-inner">
+          <div class="split">
+            <div>
+              <h2 style="margin:0 0 10px;font-size:16px">测评结果</h2>
+              <div class="actions" style="margin-top:0">
+                <span class="pill" id="resultPill">—</span>
+                <span class="pill" id="resultSummary">—</span>
+              </div>
+              <div class="section">
+                <h2>分项概览</h2>
+                <div class="list" id="domainList"></div>
+              </div>
+            </div>
+            <div>
+              <h2 style="margin:0 0 10px;font-size:16px">下一步建议（可执行）</h2>
+              <div class="list" id="planList"></div>
+              <div class="section">
+                <div class="notice">
+                  <strong>温馨提示：</strong><span data-emergency-notice></span>
+                </div>
+              </div>
+              <div class="section">
+                <small style="color:var(--muted)" id="privacyLine"></small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div>© <span data-year></span> <span data-site-name>校园心理自助站</span> · 演示站点</div>
+      </footer>
+    </main>
+
+    <script src="./assets/base.js"></script>
+    <script src="./assets/assess.js"></script>
+  </body>
+</html>

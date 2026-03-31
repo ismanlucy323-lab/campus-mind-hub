@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>关于与隐私 · 校园心理自助站</title>
+    <link rel="stylesheet" href="./assets/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./index.html">
+          <div class="logo" data-logo aria-hidden="true"></div>
+          <div class="brand-title">
+            <strong><span data-site-name>校园心理自助站</span><span data-school-name></span></strong>
+            <span data-tagline>自我觉察 · 情绪调节 · 及时求助</span>
+          </div>
+        </a>
+        <nav class="nav" aria-label="主导航">
+          <a data-nav href="./index.html">首页</a>
+          <a data-nav href="./assess.html">自我测评</a>
+          <a data-nav href="./tools.html">即时工具</a>
+          <a data-nav href="./resources.html">求助资源</a>
+          <a data-nav href="./about.html">关于与隐私</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <div class="card-inner">
+          <div class="badge"><span class="dot" aria-hidden="true"></span><span>面向评委展示的可落地演示站</span></div>
+          <h1 class="h1" style="margin-top:10px">关于与使用边界</h1>
+          <p class="lead">
+            本站强调“自助 + 科普 + 求助入口”的闭环，降低同学的心理求助门槛。它不替代专业诊断与治疗。
+          </p>
+          <div class="notice"><strong>重要提示：</strong><span data-emergency-notice></span></div>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:16px">
+        <div class="card-inner">
+          <h2 style="margin:0 0 10px;font-size:16px">隐私与数据</h2>
+          <div class="list">
+            <div class="item"><strong>默认不收集身份信息</strong><div>本站不要求登录，不需要姓名/学号。</div></div>
+            <div class="item"><strong>本地保存</strong><div><span data-privacy-note></span></div></div>
+            <div class="item"><strong>可控清除</strong><div>在“自我测评”页可一键清除已保存的数据。</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:16px">
+        <div class="card-inner">
+          <h2 style="margin:0 0 10px;font-size:16px">设计原则（用于答辩阐述）</h2>
+          <div class="list">
+            <div class="item">把心理支持拆成可执行的小步：测评 → 解读 → 练习 → 求助。</div>
+            <div class="item">把风险提示放到显眼位置：出现自伤/他伤想法时优先引导求助。</div>
+            <div class="item">把技术复杂度降到最低：纯前端静态页面，可离线使用，易部署、易替换校内资源。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:16px">
+        <div class="card-inner">
+          <h2 style="margin:0 0 10px;font-size:16px">参考与方法来源</h2>
+          <div class="list" id="refList"></div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div>© <span data-year></span> <span data-site-name>校园心理自助站</span> · 演示站点</div>
+      </footer>
+    </main>
+
+    <script src="./assets/base.js"></script>
+    <script>
+      ;(async () => {
+        const cfg = await window.__hub.initShell()
+        const refs = Array.isArray(cfg.references) ? cfg.references : []
+        const root = document.querySelector("#refList")
+        root.innerHTML = refs.length ? refs.map((x) => `<div class="item">${x}</div>`).join("") : `<div class="item"><small>暂无。</small></div>`
+      })()
+    </script>
+  </body>
+</html>

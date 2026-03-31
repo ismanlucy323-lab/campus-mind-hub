@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>校园心理自助站</title>
+    <link rel="stylesheet" href="./assets/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./index.html">
+          <div class="logo" data-logo aria-hidden="true"></div>
+          <div class="brand-title">
+            <strong><span data-site-name>校园心理自助站</span><span data-school-name></span></strong>
+            <span data-tagline>自我觉察 · 情绪调节 · 及时求助</span>
+          </div>
+        </a>
+        <nav class="nav" aria-label="主导航">
+          <a data-nav href="./index.html">首页</a>
+          <a data-nav href="./assess.html">自我测评</a>
+          <a data-nav href="./tools.html">即时工具</a>
+          <a data-nav href="./resources.html">求助资源</a>
+          <a data-nav href="./about.html">关于与隐私</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="hero">
+        <section class="card">
+          <div class="card-inner">
+            <div class="badge"><span class="dot" aria-hidden="true"></span><span>面向同学的心理自助与科普演示站</span></div>
+            <h1 class="h1">先觉察，再行动，把求助变得更容易</h1>
+            <p class="lead">
+              这里提供非诊断性的自我测评、短时情绪调节工具与求助导航。适合日常压力、熬夜疲惫、人际困扰、情绪波动等场景。
+            </p>
+            <div class="actions">
+              <a class="btn btn-primary" href="./assess.html">开始 3 分钟测评</a>
+              <a class="btn btn-outline" href="./tools.html">打开即时工具箱</a>
+              <a class="btn btn-outline" href="./resources.html">查看求助资源</a>
+            </div>
+          </div>
+        </section>
+
+        <aside class="card">
+          <div class="card-inner">
+            <div class="notice">
+              <strong>重要提示：</strong><span data-emergency-notice></span>
+            </div>
+            <div class="section">
+              <h2>快速入口</h2>
+              <div class="list">
+                <a class="item" href="./tools.html#breath">
+                  <strong>1 分钟呼吸节律</strong>
+                  <small>缓解紧张，适合上台/考试前。</small>
+                </a>
+                <a class="item" href="./tools.html#grounding">
+                  <strong>5 分钟五感落地法</strong>
+                  <small>让注意力回到当下，适合焦虑涌上来时。</small>
+                </a>
+                <a class="item" href="./tools.html#abc">
+                  <strong>ABC 情绪记录</strong>
+                  <small>把“想法—情绪—行为”拆开，更容易找到改变点。</small>
+                </a>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section class="section">
+        <h2>你可以在这里做什么</h2>
+        <div class="grid">
+          <div class="tile">
+            <strong>自我测评（非诊断）</strong>
+            <p>用短问题帮助你定位近期压力、睡眠、情绪能量与社交耗竭水平，并给出分级提示与行动建议。</p>
+            <div class="actions">
+              <a class="btn btn-outline" href="./assess.html">进入测评</a>
+            </div>
+          </div>
+          <div class="tile">
+            <strong>即时工具箱</strong>
+            <p>呼吸训练、落地法、渐进放松与自我安抚清单，强调“马上能做、短时有效”。</p>
+            <div class="actions">
+              <a class="btn btn-outline" href="./tools.html">打开工具</a>
+            </div>
+          </div>
+          <div class="tile">
+            <strong>求助导航</strong>
+            <p>把“该找谁、怎么开口、什么时候需要专业帮助”讲清楚，并提供可替换的校园资源入口。</p>
+            <div class="actions">
+              <a class="btn btn-outline" href="./resources.html">查看资源</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div>© <span data-year></span> <span data-site-name>校园心理自助站</span> · 演示站点</div>
+      </footer>
+    </main>
+
+    <script src="./assets/base.js"></script>
+    <script>
+      window.__hub.initShell()
+    </script>
+  </body>
+</html>
